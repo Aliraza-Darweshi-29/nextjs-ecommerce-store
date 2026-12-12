@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Instrument_Serif } from "next/font/google";
+import { ThemeProvider } from "next-themes";
 import "./globals.css";
 
 const sans = Inter({
@@ -18,7 +19,7 @@ const serif = Instrument_Serif({
 
 export const metadata: Metadata = {
   title: "ELXIV Store",
-  description: "A curated selection of premium devices.",
+  description:   "A curated premium-devices storefront and full-stack Next.js demo by ELXIV Systems, with Stripe test checkout and an admin panel.",
 };
 
 const styles = {
@@ -30,9 +31,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${sans.variable} ${serif.variable} ${styles.html}`}
     >
-      <body className={styles.body}>{children}</body>
+      <body className={styles.body}>
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
+          {children}
+        </ThemeProvider>
+      </body>
     </html>
   );
 }
