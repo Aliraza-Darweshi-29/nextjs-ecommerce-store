@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 
 import { Container } from "@/components/layout/Container";
+import { NavLink } from "@/components/layout/NavLink";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 const MENU_LINKS = [
@@ -28,12 +29,14 @@ const styles = {
   store: "mt-1 text-[0.625rem] tracking-[0.5em] text-muted",
   nav: "hidden items-center gap-1 rounded-full border border-line bg-surface p-1 lg:flex",
   link: "rounded-full px-4 py-2 text-sm transition duration-150 ease-soft hover:bg-raised focus-visible:outline-2 focus-visible:outline-accent",
+  linkActive: "bg-raised text-accent",
   actions: "flex items-center gap-2",
   menuButton: "flex size-11 cursor-pointer items-center justify-center rounded-full border border-line focus-visible:outline-2 focus-visible:outline-accent lg:hidden",
   menuIcon: "size-5",
   menu: "lg:hidden",
   menuList: "flex flex-col pb-4",
   menuLink: "rounded-full px-4 py-3 text-sm hover:bg-raised focus-visible:outline-2 focus-visible:outline-accent",
+  menuLinkActive: "bg-raised text-accent",
 };
 
 export function Header() {
@@ -69,12 +72,8 @@ export function Header() {
           <span className={styles.store}>STORE</span>
         </Link>
         <nav className={styles.nav}>
-          <Link href="/products" className={styles.link}>
-            Shop
-          </Link>
-          <Link href="/products?sort=newest" className={styles.link}>
-            New arrivals
-          </Link>
+          <NavLink href="/products" label="Shop" className={styles.link} activeClassName={styles.linkActive} />
+          <NavLink href="/products?sort=newest" label="New arrivals" className={styles.link} activeClassName={styles.linkActive} />
         </nav>
         <div className={styles.actions}>
           <ThemeToggle />
@@ -87,9 +86,14 @@ export function Header() {
         <nav className={styles.menu} aria-label="Mobile">
           <Container className={styles.menuList}>
             {MENU_LINKS.map((item) => (
-              <Link key={item.href} href={item.href} className={styles.menuLink} onClick={close}>
-                {item.label}
-              </Link>
+              <NavLink
+                key={item.href}
+                href={item.href}
+                label={item.label}
+                className={styles.menuLink}
+                activeClassName={styles.menuLinkActive}
+                onClick={close}
+              />
             ))}
           </Container>
         </nav>
