@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { Star } from "lucide-react";
 
 import { Container } from "@/components/layout/Container";
+import { AddToCartButton } from "@/components/product/AddToCartButton";
 import { db } from "@/lib/prisma";
 
 type Props = {
@@ -26,13 +27,17 @@ const styles = {
   soldOut: "mt-2 text-sm text-danger",
   description: "mt-6 max-w-prose text-muted",
   skeleton: "aspect-video animate-pulse rounded-tile bg-raised",
+  actions: "mt-8",
 };
 
 async function getProduct(slug: string) {
   "use cache";
   cacheLife("hours");
 
-  return db.product.findUnique({ where: { slug }, include: { category: true } });
+  return db.product.findUnique({
+    where: { slug },
+    include: { category: true },
+  });
 }
 
 async function ProductDetails({ params }: Props) {
@@ -49,11 +54,20 @@ async function ProductDetails({ params }: Props) {
     <div className={styles.grid}>
       <div className={styles.media}>
         {image && (
-          <Image src={image} alt={product.title} fill sizes="(min-width: 1024px) 50vw, 100vw" className={styles.image} />
+          <Image
+            src={image}
+            alt={product.title}
+            fill
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className={styles.image}
+          />
         )}
       </div>
       <div>
-        <Link href={`/products?category=${product.category.slug}`} className={styles.category}>
+        <Link
+          href={`/products?category=${product.category.slug}`}
+          className={styles.category}
+        >
           {product.category.name}
         </Link>
         <h1 className={styles.title}>{product.title}</h1>
@@ -66,6 +80,17 @@ async function ProductDetails({ params }: Props) {
           {product.stock > 0 ? "In stock" : "Out of stock"}
         </p>
         <p className={styles.description}>{product.description}</p>
+        <div className={styles.actions}>
+          <AddToCartButton
+            item={{
+              slug: product.slug,
+              title: product.title,
+              priceCents: product.priceCents,
+              image: image ?? "",
+              stock: product.stock,
+            }}
+          />
+        </div>
       </div>
     </div>
   );

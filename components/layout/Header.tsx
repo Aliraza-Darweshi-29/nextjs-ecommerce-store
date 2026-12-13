@@ -8,6 +8,7 @@ import { Container } from "@/components/layout/Container";
 import { NavLink } from "@/components/layout/NavLink";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { SearchForm } from "@/components/layout/SearchForm";
+import { CartLink } from "@/components/layout/CartLink";
 
 const MENU_LINKS = [
   { label: "Shop", href: "/products" },
@@ -98,6 +99,7 @@ export function Header() {
             <SearchForm />
           </div>
           <ThemeToggle />
+          <CartLink onClick={close} />
           <button
             type="button"
             className={styles.menuButton}
