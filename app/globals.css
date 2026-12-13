@@ -2,7 +2,8 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-:root {
+:root,
+.light {
   --canvas: #f7f5f1;
   --surface: #ffffff;
   --raised: #f0ede7;

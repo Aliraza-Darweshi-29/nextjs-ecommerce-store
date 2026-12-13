@@ -1,5 +1,7 @@
 import { cacheLife } from "next/cache";
 import Link from "next/link";
+import { Hero } from "@/components/home/Hero";
+import { CategoryTiles } from "@/components/home/CategoryTiles";
 
 import { Container } from "@/components/layout/Container";
 import { ProductGrid } from "@/components/product/ProductGrid";
@@ -24,6 +26,8 @@ export default async function Home() {
 
   return (
     <main>
+      <Hero />
+      <CategoryTiles />
       <Container className={styles.section}>
         <div className={styles.head}>
           <h2 className={styles.title}>Featured</h2>
