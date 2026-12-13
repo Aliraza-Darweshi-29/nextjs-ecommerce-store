@@ -6,7 +6,10 @@ import { ProductGrid } from "@/components/product/ProductGrid";
 import { db } from "@/lib/prisma";
 
 type Props = {
-  searchParams: Promise<{ category?: string | string[] }>;
+  searchParams: Promise<{
+    category?: string | string[];
+    sort?: string | string[];
+  }>;
 };
 
 const styles = {
@@ -27,14 +30,14 @@ function Skeleton() {
   );
 }
 
-async function ProductResults({ category }: { category?: string }) {
+async function ProductResults({ category, sort }: { category?: string; sort?: string }) {
   "use cache";
   cacheLife("hours");
 
   const products = await db.product.findMany({
     where: category ? { category: { slug: category } } : undefined,
     include: { category: true },
-    orderBy: { rating: "desc" },
+    orderBy: sort === "newest" ? { createdAt: "desc" } : { rating: "desc" },
   });
 
   if (products.length === 0) {
@@ -45,11 +48,12 @@ async function ProductResults({ category }: { category?: string }) {
 }
 
 async function ProductList({ searchParams }: Props) {
-  const { category } = await searchParams;
+  const { category, sort } = await searchParams;
 
   return (
     <ProductResults
       category={typeof category === "string" ? category : undefined}
+      sort={typeof sort === "string" ? sort : undefined}
     />
   );
 }
