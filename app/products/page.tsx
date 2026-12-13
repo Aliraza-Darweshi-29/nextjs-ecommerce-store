@@ -1,0 +1,64 @@
+import { Suspense } from "react";
+import { cacheLife } from "next/cache";
+
+import { Container } from "@/components/layout/Container";
+import { ProductGrid } from "@/components/product/ProductGrid";
+import { db } from "@/lib/prisma";
+
+type Props = {
+  searchParams: Promise<{ category?: string | string[] }>;
+};
+
+const styles = {
+  section: "py-12 lg:py-16",
+  title: "mb-8 text-3xl font-medium lg:mb-12 lg:text-4xl",
+  message: "text-sm text-muted",
+  skeletonGrid: "grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-8",
+  skeletonCard: "aspect-3/4 animate-pulse rounded-card bg-raised",
+};
+
+function Skeleton() {
+  return (
+    <div className={styles.skeletonGrid} aria-label="Loading products">
+      {Array.from({ length: 8 }, (_, index) => (
+        <div key={index} className={styles.skeletonCard} />
+      ))}
+    </div>
+  );
+}
+
+async function ProductResults({ category }: { category?: string }) {
+  "use cache";
+  cacheLife("hours");
+
+  const products = await db.product.findMany({
+    where: category ? { category: { slug: category } } : undefined,
+    include: { category: true },
+    orderBy: { rating: "desc" },
+  });
+
+  if (products.length === 0) {
+    return <p className={styles.message}>No products found.</p>;
+  }
+
+  return <ProductGrid products={products} />;
+}
+
+async function ProductList({ searchParams }: Props) {
+  const { category } = await searchParams;
+
+  return <ProductResults category={typeof category === "string" ? category : undefined} />;
+}
+
+export default function ProductsPage({ searchParams }: Props) {
+  return (
+    <main>
+      <Container className={styles.section}>
+        <h1 className={styles.title}>Shop</h1>
+        <Suspense fallback={<Skeleton />}>
+          <ProductList searchParams={searchParams} />
+        </Suspense>
+      </Container>
+    </main>
+  );
+}
