@@ -3,6 +3,7 @@ import { cacheLife } from "next/cache";
 
 import { Container } from "@/components/layout/Container";
 import { ProductGrid } from "@/components/product/ProductGrid";
+import { SortLinks } from "@/components/product/SortLinks";
 import { db } from "@/lib/prisma";
 
 type Props = {
@@ -30,14 +31,27 @@ function Skeleton() {
   );
 }
 
-async function ProductResults({ category, sort }: { category?: string; sort?: string }) {
+async function ProductResults({
+  category,
+  sort,
+}: {
+  category?: string;
+  sort?: string;
+}) {
   "use cache";
   cacheLife("hours");
 
   const products = await db.product.findMany({
     where: category ? { category: { slug: category } } : undefined,
     include: { category: true },
-    orderBy: sort === "newest" ? { createdAt: "desc" } : { rating: "desc" },
+    orderBy:
+      sort === "newest"
+        ? { createdAt: "desc" }
+        : sort === "price-asc"
+          ? { priceCents: "asc" }
+          : sort === "price-desc"
+            ? { priceCents: "desc" }
+            : { rating: "desc" },
   });
 
   if (products.length === 0) {
@@ -49,12 +63,14 @@ async function ProductResults({ category, sort }: { category?: string; sort?: st
 
 async function ProductList({ searchParams }: Props) {
   const { category, sort } = await searchParams;
+  const activeCategory = typeof category === "string" ? category : undefined;
+  const activeSort = typeof sort === "string" ? sort : undefined;
 
   return (
-    <ProductResults
-      category={typeof category === "string" ? category : undefined}
-      sort={typeof sort === "string" ? sort : undefined}
-    />
+    <>
+      <SortLinks category={activeCategory} sort={activeSort} />
+      <ProductResults category={activeCategory} sort={activeSort} />
+    </>
   );
 }
 
