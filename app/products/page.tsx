@@ -47,7 +47,11 @@ async function ProductResults({ category }: { category?: string }) {
 async function ProductList({ searchParams }: Props) {
   const { category } = await searchParams;
 
-  return <ProductResults category={typeof category === "string" ? category : undefined} />;
+  return (
+    <ProductResults
+      category={typeof category === "string" ? category : undefined}
+    />
+  );
 }
 
 export default function ProductsPage({ searchParams }: Props) {

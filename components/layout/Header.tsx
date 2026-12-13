@@ -2,24 +2,51 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { Menu, X } from "lucide-react";
 
 import { Container } from "@/components/layout/Container";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
+
+const MENU_LINKS = [
+  { label: "Shop", href: "/products" },
+  { label: "New arrivals", href: "/products?sort=newest" },
+  { label: "Smartphones", href: "/products?category=smartphones" },
+  { label: "Laptops", href: "/products?category=laptops" },
+  { label: "Tablets", href: "/products?category=tablets" },
+  { label: "Watches", href: "/products?category=watches" },
+  { label: "Accessories", href: "/products?category=accessories" },
+];
 
 const styles = {
   header: "sticky top-0 z-40 border-b transition-colors duration-250 ease-soft",
   headerTop: "border-transparent",
   headerScrolled: "border-line bg-canvas/80 backdrop-blur-md",
+  headerOpen: "border-line bg-canvas",
   row: "flex h-16 items-center justify-between lg:h-18",
   logo: "flex flex-col items-center leading-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
   brand: "text-xl font-medium tracking-[0.3em]",
   store: "mt-1 text-[0.625rem] tracking-[0.5em] text-muted",
   nav: "hidden items-center gap-1 rounded-full border border-line bg-surface p-1 lg:flex",
   link: "rounded-full px-4 py-2 text-sm transition duration-150 ease-soft hover:bg-raised focus-visible:outline-2 focus-visible:outline-accent",
+  actions: "flex items-center gap-2",
+  menuButton: "flex size-11 cursor-pointer items-center justify-center rounded-full border border-line focus-visible:outline-2 focus-visible:outline-accent lg:hidden",
+  menuIcon: "size-5",
+  menu: "lg:hidden",
+  menuList: "flex flex-col pb-4",
+  menuLink: "rounded-full px-4 py-3 text-sm hover:bg-raised focus-visible:outline-2 focus-visible:outline-accent",
 };
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  function toggle() {
+    setOpen(!open);
+  }
+
+  function close() {
+    setOpen(false);
+  }
 
   useEffect(() => {
     function update() {
@@ -32,10 +59,12 @@ export function Header() {
     return () => window.removeEventListener("scroll", update);
   }, []);
 
+  const background = scrolled ? styles.headerScrolled : styles.headerTop;
+
   return (
-    <header className={[styles.header, scrolled ? styles.headerScrolled : styles.headerTop].join(" ")}>
+    <header className={[styles.header, open ? styles.headerOpen : background].join(" ")}>
       <Container className={styles.row}>
-        <Link href="/" className={styles.logo}>
+        <Link href="/" className={styles.logo} onClick={close}>
           <span className={styles.brand}>ELXIV</span>
           <span className={styles.store}>STORE</span>
         </Link>
@@ -47,8 +76,24 @@ export function Header() {
             New arrivals
           </Link>
         </nav>
-        <ThemeToggle />
+        <div className={styles.actions}>
+          <ThemeToggle />
+          <button type="button" className={styles.menuButton} onClick={toggle} aria-expanded={open} aria-label="Menu">
+            {open ? <X className={styles.menuIcon} /> : <Menu className={styles.menuIcon} />}
+          </button>
+        </div>
       </Container>
+      {open && (
+        <nav className={styles.menu} aria-label="Mobile">
+          <Container className={styles.menuList}>
+            {MENU_LINKS.map((item) => (
+              <Link key={item.href} href={item.href} className={styles.menuLink} onClick={close}>
+                {item.label}
+              </Link>
+            ))}
+          </Container>
+        </nav>
+      )}
     </header>
   );
 }
