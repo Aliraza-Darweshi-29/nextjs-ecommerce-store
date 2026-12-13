@@ -1,11 +1,12 @@
 import { cacheLife } from "next/cache";
 import Link from "next/link";
+
 import { Hero } from "@/components/home/Hero";
 import { CategoryTiles } from "@/components/home/CategoryTiles";
-
 import { Container } from "@/components/layout/Container";
 import { ProductGrid } from "@/components/product/ProductGrid";
 import { db } from "@/lib/prisma";
+import { Banner } from "@/components/home/Banner";
 
 const styles = {
   section: "py-16 lg:py-24",
@@ -37,6 +38,7 @@ export default async function Home() {
         </div>
         <ProductGrid products={products} />
       </Container>
+      <Banner />
     </main>
   );
 }
