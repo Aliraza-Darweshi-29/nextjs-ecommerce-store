@@ -3,6 +3,7 @@ import Link from "next/link";
 type Props = {
   category?: string;
   sort?: string;
+  q?: string;
 };
 
 const options = [
@@ -15,14 +16,14 @@ const options = [
 const styles = {
   list: "mb-8 flex flex-wrap gap-2",
   link: "rounded-full border border-raised px-4 py-2 text-sm text-muted",
-  linkActive:
-    "rounded-full border border-raised bg-raised px-4 py-2 text-sm font-medium",
+  linkActive: "rounded-full border border-raised bg-raised px-4 py-2 text-sm font-medium",
 };
 
-export function SortLinks({ category, sort = "" }: Props) {
+export function SortLinks({ category, sort = "", q }: Props) {
   function getHref(value: string) {
     const params = new URLSearchParams();
     if (category) params.set("category", category);
+    if (q) params.set("q", q);
     if (value) params.set("sort", value);
     return `/products?${params}`;
   }

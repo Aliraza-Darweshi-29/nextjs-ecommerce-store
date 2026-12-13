@@ -10,6 +10,7 @@ type Props = {
   searchParams: Promise<{
     category?: string | string[];
     sort?: string | string[];
+    q?: string | string[];
   }>;
 };
 
@@ -34,15 +35,20 @@ function Skeleton() {
 async function ProductResults({
   category,
   sort,
+  q,
 }: {
   category?: string;
   sort?: string;
+  q?: string;
 }) {
   "use cache";
   cacheLife("hours");
 
   const products = await db.product.findMany({
-    where: category ? { category: { slug: category } } : undefined,
+    where: {
+      category: category ? { slug: category } : undefined,
+      title: q ? { contains: q, mode: "insensitive" } : undefined,
+    },
     include: { category: true },
     orderBy:
       sort === "newest"
@@ -62,14 +68,19 @@ async function ProductResults({
 }
 
 async function ProductList({ searchParams }: Props) {
-  const { category, sort } = await searchParams;
+  const { category, sort, q } = await searchParams;
   const activeCategory = typeof category === "string" ? category : undefined;
   const activeSort = typeof sort === "string" ? sort : undefined;
+  const activeQuery = typeof q === "string" ? q : undefined;
 
   return (
     <>
-      <SortLinks category={activeCategory} sort={activeSort} />
-      <ProductResults category={activeCategory} sort={activeSort} />
+      <SortLinks category={activeCategory} sort={activeSort} q={activeQuery} />
+      <ProductResults
+        category={activeCategory}
+        sort={activeSort}
+        q={activeQuery}
+      />
     </>
   );
 }

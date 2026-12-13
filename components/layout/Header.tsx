@@ -7,6 +7,7 @@ import { Menu, X } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { NavLink } from "@/components/layout/NavLink";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { SearchForm } from "@/components/layout/SearchForm";
 
 const MENU_LINKS = [
   { label: "Shop", href: "/products" },
@@ -31,12 +32,15 @@ const styles = {
   link: "rounded-full px-4 py-2 text-sm transition duration-150 ease-soft hover:bg-raised focus-visible:outline-2 focus-visible:outline-accent",
   linkActive: "bg-raised text-accent",
   actions: "flex items-center gap-2",
-  menuButton: "flex size-11 cursor-pointer items-center justify-center rounded-full border border-line focus-visible:outline-2 focus-visible:outline-accent lg:hidden",
+  menuButton:
+    "flex size-11 cursor-pointer items-center justify-center rounded-full border border-line focus-visible:outline-2 focus-visible:outline-accent lg:hidden",
   menuIcon: "size-5",
   menu: "lg:hidden",
   menuList: "flex flex-col pb-4",
-  menuLink: "rounded-full px-4 py-3 text-sm hover:bg-raised focus-visible:outline-2 focus-visible:outline-accent",
+  menuLink:
+    "rounded-full px-4 py-3 text-sm hover:bg-raised focus-visible:outline-2 focus-visible:outline-accent",
   menuLinkActive: "bg-raised text-accent",
+  search: "hidden lg:block",
 };
 
 export function Header() {
@@ -65,26 +69,54 @@ export function Header() {
   const background = scrolled ? styles.headerScrolled : styles.headerTop;
 
   return (
-    <header className={[styles.header, open ? styles.headerOpen : background].join(" ")}>
+    <header
+      className={[styles.header, open ? styles.headerOpen : background].join(
+        " ",
+      )}
+    >
       <Container className={styles.row}>
         <Link href="/" className={styles.logo} onClick={close}>
           <span className={styles.brand}>ELXIV</span>
           <span className={styles.store}>STORE</span>
         </Link>
         <nav className={styles.nav}>
-          <NavLink href="/products" label="Shop" className={styles.link} activeClassName={styles.linkActive} />
-          <NavLink href="/products?sort=newest" label="New arrivals" className={styles.link} activeClassName={styles.linkActive} />
+          <NavLink
+            href="/products"
+            label="Shop"
+            className={styles.link}
+            activeClassName={styles.linkActive}
+          />
+          <NavLink
+            href="/products?sort=newest"
+            label="New arrivals"
+            className={styles.link}
+            activeClassName={styles.linkActive}
+          />
         </nav>
         <div className={styles.actions}>
+          <div className={styles.search}>
+            <SearchForm />
+          </div>
           <ThemeToggle />
-          <button type="button" className={styles.menuButton} onClick={toggle} aria-expanded={open} aria-label="Menu">
-            {open ? <X className={styles.menuIcon} /> : <Menu className={styles.menuIcon} />}
+          <button
+            type="button"
+            className={styles.menuButton}
+            onClick={toggle}
+            aria-expanded={open}
+            aria-label="Menu"
+          >
+            {open ? (
+              <X className={styles.menuIcon} />
+            ) : (
+              <Menu className={styles.menuIcon} />
+            )}
           </button>
         </div>
       </Container>
       {open && (
         <nav className={styles.menu} aria-label="Mobile">
           <Container className={styles.menuList}>
+            <SearchForm onSubmit={close} />
             {MENU_LINKS.map((item) => (
               <NavLink
                 key={item.href}
