@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Inter, Instrument_Serif } from "next/font/google";
-import { ThemeProvider } from "next-themes";
+import { ThemeProvider } from "@/components/layout/ThemeProvider";
+import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
 import "./globals.css";
 
 const sans = Inter({
@@ -36,7 +38,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className={styles.body}>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
+          <Header />
           {children}
+          <Footer />
         </ThemeProvider>
       </body>
     </html>
