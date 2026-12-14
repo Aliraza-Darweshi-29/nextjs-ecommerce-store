@@ -9,6 +9,7 @@ import { NavLink } from "@/components/layout/NavLink";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { SearchForm } from "@/components/layout/SearchForm";
 import { CartLink } from "@/components/layout/CartLink";
+import { FavoritesLink } from "@/components/layout/FavoritesLink";
 
 const MENU_LINKS = [
   { label: "Shop", href: "/products" },
@@ -99,6 +100,7 @@ export function Header() {
             <SearchForm />
           </div>
           <ThemeToggle />
+          <FavoritesLink onClick={close} />
           <CartLink onClick={close} />
           <button
             type="button"

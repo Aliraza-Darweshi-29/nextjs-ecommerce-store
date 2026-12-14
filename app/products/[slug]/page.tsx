@@ -8,6 +8,7 @@ import { Star } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { AddToCartButton } from "@/components/product/AddToCartButton";
 import { db } from "@/lib/prisma";
+import { FavoriteButton } from "@/components/product/FavoriteButton";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -27,7 +28,7 @@ const styles = {
   soldOut: "mt-2 text-sm text-danger",
   description: "mt-6 max-w-prose text-muted",
   skeleton: "aspect-video animate-pulse rounded-tile bg-raised",
-  actions: "mt-8",
+  actions: "mt-8 flex flex-wrap items-center gap-3",
 };
 
 async function getProduct(slug: string) {
@@ -90,6 +91,14 @@ async function ProductDetails({ params }: Props) {
               stock: product.stock,
             }}
           />
+          <FavoriteButton
+  item={{
+    slug: product.slug,
+    title: product.title,
+    priceCents: product.priceCents,
+    image: image ?? "",
+  }}
+/>
         </div>
       </div>
     </div>
