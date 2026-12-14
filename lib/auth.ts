@@ -22,9 +22,19 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         );
 
         return valid
-          ? { id: user.id, name: user.name, email: user.email }
+          ? { id: user.id, name: user.name, email: user.email, role: user.role }
           : null;
       },
     }),
   ],
+  callbacks: {
+    jwt({ token, user }) {
+      if (user) token.role = user.role;
+      return token;
+    },
+    session({ session, token }) {
+      session.user.role = token.role;
+      return session;
+    },
+  },
 });
