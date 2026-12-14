@@ -3,7 +3,7 @@
 import { hash } from "bcryptjs";
 import { AuthError } from "next-auth";
 
-import { signIn } from "@/lib/auth";
+import { signIn, signOut } from "@/lib/auth";
 import { db } from "@/lib/prisma";
 
 export async function register(_: string | undefined, formData: FormData) {
@@ -40,4 +40,8 @@ export async function login(_: string | undefined, formData: FormData) {
 
     throw error;
   }
+}
+
+export async function logout() {
+  await signOut({ redirectTo: "/" });
 }

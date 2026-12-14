@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
+import type { ReactNode } from "react";
 
 import { Container } from "@/components/layout/Container";
 import { NavLink } from "@/components/layout/NavLink";
@@ -10,6 +11,10 @@ import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { SearchForm } from "@/components/layout/SearchForm";
 import { CartLink } from "@/components/layout/CartLink";
 import { FavoritesLink } from "@/components/layout/FavoritesLink";
+
+type Props = {
+  account: ReactNode;
+};
 
 const MENU_LINKS = [
   { label: "Shop", href: "/products" },
@@ -33,7 +38,7 @@ const styles = {
   nav: "hidden items-center gap-1 rounded-full border border-line bg-surface p-1 lg:flex",
   link: "rounded-full px-4 py-2 text-sm transition duration-150 ease-soft hover:bg-raised focus-visible:outline-2 focus-visible:outline-accent",
   linkActive: "bg-raised text-accent",
-  actions: "flex items-center gap-2",
+  actions: "flex items-center gap-1 sm:gap-2",
   menuButton:
     "flex size-11 cursor-pointer items-center justify-center rounded-full border border-line focus-visible:outline-2 focus-visible:outline-accent lg:hidden",
   menuIcon: "size-5",
@@ -45,7 +50,7 @@ const styles = {
   search: "hidden lg:block",
 };
 
-export function Header() {
+export function Header({ account }: Props) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -102,6 +107,7 @@ export function Header() {
           <ThemeToggle />
           <FavoritesLink onClick={close} />
           <CartLink onClick={close} />
+          <div onClick={close}>{account}</div>
           <button
             type="button"
             className={styles.menuButton}

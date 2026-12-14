@@ -1,9 +1,14 @@
+import "./globals.css";
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Inter, Instrument_Serif } from "next/font/google";
+
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
-import "./globals.css";
+import { AccountLink } from "@/components/layout/AccountLink";
+
+
 
 const sans = Inter({
   subsets: ["latin"],
@@ -27,6 +32,7 @@ export const metadata: Metadata = {
 const styles = {
   html: "h-full antialiased",
   body: "flex min-h-full flex-col",
+  account: "size-11",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -38,7 +44,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className={styles.body}>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
-          <Header />
+          <Header
+  account={
+    <Suspense fallback={<div className={styles.account} />}>
+      <AccountLink />
+    </Suspense>
+  }
+/>
           {children}
           <Footer />
         </ThemeProvider>
