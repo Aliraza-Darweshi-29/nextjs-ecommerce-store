@@ -8,8 +8,6 @@ import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { AccountLink } from "@/components/layout/AccountLink";
 
-
-
 const sans = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
@@ -26,7 +24,8 @@ const serif = Instrument_Serif({
 
 export const metadata: Metadata = {
   title: "ELXIV Store",
-  description:   "A curated premium-devices storefront and full-stack Next.js demo by ELXIV Systems, with Stripe test checkout and an admin panel.",
+  description:
+    "A curated premium-devices storefront and full-stack Next.js demo by ELXIV Systems, with Stripe test checkout and an admin panel.",
 };
 
 const styles = {
@@ -43,14 +42,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${sans.variable} ${serif.variable} ${styles.html}`}
     >
       <body className={styles.body}>
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="light"
+          enableSystem={false}
+        >
           <Header
-  account={
-    <Suspense fallback={<div className={styles.account} />}>
-      <AccountLink />
-    </Suspense>
-  }
-/>
+            account={
+              <Suspense fallback={<div className={styles.account} />}>
+                <AccountLink />
+              </Suspense>
+            }
+          />
           {children}
           <Footer />
         </ThemeProvider>
