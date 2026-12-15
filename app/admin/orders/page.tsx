@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { connection } from "next/server";
+import { Suspense } from "react";
 
+import { setOrderStatus } from "@/lib/admin-actions";
 import { db } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/require-admin";
 
@@ -16,6 +17,8 @@ const styles = {
   headCell: "py-3 pr-6 text-sm font-medium opacity-70",
   row: "border-b border-current/10",
   cell: "py-4 pr-6",
+  actions: "flex gap-4",
+  button: "text-sm underline underline-offset-4",
 };
 
 async function OrdersTable() {
@@ -37,6 +40,7 @@ async function OrdersTable() {
             <th className={styles.headCell}>Items</th>
             <th className={styles.headCell}>Total</th>
             <th className={styles.headCell}>Status</th>
+            <th className={styles.headCell}>Actions</th>
           </tr>
         </thead>
         <tbody>
@@ -51,6 +55,20 @@ async function OrdersTable() {
                 ${(order.totalCents / 100).toFixed(2)}
               </td>
               <td className={styles.cell}>{order.status}</td>
+              <td className={styles.cell}>
+                {order.status === "PAID" && (
+                  <div className={styles.actions}>
+                    <form action={setOrderStatus.bind(null, order.id, "SHIPPED")}>
+                      <button className={styles.button}>Ship</button>
+                    </form>
+                    <form
+                      action={setOrderStatus.bind(null, order.id, "CANCELLED")}
+                    >
+                      <button className={styles.button}>Cancel</button>
+                    </form>
+                  </div>
+                )}
+              </td>
             </tr>
           ))}
         </tbody>
