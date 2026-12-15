@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ELXIV Store
 
-## Getting Started
+> Considered technology. Curated devices and accessories.
 
-First, run the development server:
+A full-stack e-commerce store built with Next.js. Browse devices, save favorites, manage a cart, and pay with Stripe Checkout (test mode).
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+**Live demo:** https://elxiv-ecommerce-store.vercel.app
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Features
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Product catalog with categories, search, and price / newest sorting
+- Product detail pages with loading skeletons and caching
+- Cart and favorites (persisted in the browser)
+- Authentication with roles (customer / admin)
+- Stripe Checkout with server-side price calculation
+- Orders saved by a signed Stripe webhook
+- Light and dark theme, responsive layout
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Tech Stack
 
-## Learn More
+- Next.js (App Router), React, TypeScript (strict)
+- Tailwind CSS
+- PostgreSQL (Neon) with Prisma
+- Auth.js (credentials) with bcrypt
+- Stripe Checkout
+- Zustand for cart and favorites state
+- Deployed on Vercel
 
-To learn more about Next.js, take a look at the following resources:
+## Payments (Test Mode)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Checkout uses **Stripe in test mode**. No real money is ever charged.
+Stripe live mode is not available for Pakistan, so this is a portfolio demo.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Card number           | Result   |
+| --------------------- | -------- |
+| `4242 4242 4242 4242` | Success  |
+| `4000 0000 0000 0002` | Declined |
 
-## Deploy on Vercel
+Use any future expiry date (e.g. `12/30`) and any 3-digit CVC.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Prices are calculated on the server, and paid orders are saved by a
+Stripe webhook (`checkout.session.completed`).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Roadmap
+
+- [ ] Admin panel
+- [ ] More Shop filters
+- [ ] SEO, tests, and final launch
+
+## Author
+
+Built by [ELXIV Systems](https://github.com/ELXIV-Systems).
