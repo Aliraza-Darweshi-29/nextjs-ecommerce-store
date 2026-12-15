@@ -2,9 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useSyncExternalStore } from "react";
+import { useSyncExternalStore, useTransition } from "react";
 
 import { useCart } from "@/lib/cart-store";
+import { startCheckout } from "@/lib/checkout-actions";
 
 const styles = {
   message: "text-sm text-muted",
@@ -20,6 +21,9 @@ const styles = {
     "size-8 cursor-pointer rounded-full border border-line disabled:cursor-not-allowed disabled:opacity-40",
   remove: "cursor-pointer text-sm text-danger",
   total: "mt-6 text-right text-xl font-medium",
+  checkoutRow: "mt-4 flex justify-end",
+  checkout:
+    "cursor-pointer rounded-full border border-accent px-8 py-3 font-medium text-accent disabled:cursor-wait disabled:opacity-40",
 };
 
 function getItems() {
@@ -30,6 +34,7 @@ export function CartView() {
   const items = useSyncExternalStore(useCart.subscribe, getItems, () => null);
   const remove = useCart((state) => state.remove);
   const setQuantity = useCart((state) => state.setQuantity);
+  const [pending, startTransition] = useTransition();
 
   if (!items) {
     return <p className={styles.message}>Loading cart...</p>;
@@ -47,6 +52,13 @@ export function CartView() {
     (sum, item) => sum + item.priceCents * item.quantity,
     0,
   );
+  const cart = items.map(({ slug, quantity }) => ({ slug, quantity }));
+
+  function handleCheckout() {
+    startTransition(async () => {
+      await startCheckout(cart);
+    });
+  }
 
   return (
     <>
@@ -104,6 +116,16 @@ export function CartView() {
         ))}
       </ul>
       <p className={styles.total}>Total: ${(total / 100).toFixed(2)}</p>
+      <div className={styles.checkoutRow}>
+        <button
+          type="button"
+          className={styles.checkout}
+          onClick={handleCheckout}
+          disabled={pending}
+        >
+          {pending ? "Redirecting..." : "Checkout"}
+        </button>
+      </div>
     </>
   );
 }
