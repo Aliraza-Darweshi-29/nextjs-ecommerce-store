@@ -33,24 +33,29 @@ export async function saveOrder(sessionId: string) {
     ];
   });
 
-  const [order] = await db.$transaction([
-    db.order.create({
-      data: {
-        userId,
-        status: "PAID",
-        totalCents: checkout.amount_total ?? 0,
-        stripeSessionId: sessionId,
-        shippingAddress: { name: shipping.name, ...shipping.address },
-        items: { create: items },
-      },
-    }),
-    ...items.map((item) =>
-      db.product.update({
-        where: { id: item.productId },
-        data: { stock: { decrement: item.quantity } },
+  try {
+    const [order] = await db.$transaction([
+      db.order.create({
+        data: {
+          userId,
+          status: "PAID",
+          totalCents: checkout.amount_total ?? 0,
+          stripeSessionId: sessionId,
+          shippingAddress: { name: shipping.name, ...shipping.address },
+          items: { create: items },
+        },
       }),
-    ),
-  ]);
+      ...items.map((item) =>
+        db.product.update({
+          where: { id: item.productId },
+          data: { stock: { decrement: item.quantity } },
+        }),
+      ),
+    ]);
 
-  return order;
+    return order;
+  } catch {
+    // The webhook and the success page can save the same order at once
+    return db.order.findUnique({ where: { stripeSessionId: sessionId } });
+  }
 }
