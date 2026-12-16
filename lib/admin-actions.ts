@@ -100,3 +100,15 @@ export async function updateProduct(
   revalidatePath("/products");
   redirect("/admin/products");
 }
+
+export async function deleteProduct(productId: string) {
+  await requireAdmin();
+
+  const ordered = await db.orderItem.count({ where: { productId } });
+  if (ordered) return { error: "This product has orders." };
+
+  await db.product.delete({ where: { id: productId } });
+
+  revalidatePath("/admin/products");
+  revalidatePath("/products");
+}

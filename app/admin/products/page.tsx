@@ -5,6 +5,7 @@ import Link from "next/link";
 
 import { db } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/require-admin";
+import { DeleteButton } from "@/components/admin/DeleteButton";
 
 export const metadata: Metadata = { title: "Products" };
 
@@ -58,6 +59,7 @@ async function ProductsTable() {
                 >
                   Edit
                 </Link>
+                <DeleteButton productId={product.id} />
               </td>
             </tr>
           ))}
