@@ -58,7 +58,9 @@ async function OrdersTable() {
               <td className={styles.cell}>
                 {order.status === "PAID" && (
                   <div className={styles.actions}>
-                    <form action={setOrderStatus.bind(null, order.id, "SHIPPED")}>
+                    <form
+                      action={setOrderStatus.bind(null, order.id, "SHIPPED")}
+                    >
                       <button className={styles.button}>Ship</button>
                     </form>
                     <form
