@@ -5,6 +5,7 @@ import { Container } from "@/components/layout/Container";
 import { ProductGrid } from "@/components/product/ProductGrid";
 import { SortLinks } from "@/components/product/SortLinks";
 import { db } from "@/lib/prisma";
+import { CategoryLinks } from "@/components/product/CategoryLinks";
 
 type Props = {
   searchParams: Promise<{
@@ -75,12 +76,9 @@ async function ProductList({ searchParams }: Props) {
 
   return (
     <>
+      <CategoryLinks category={activeCategory} sort={activeSort} q={activeQuery} />
       <SortLinks category={activeCategory} sort={activeSort} q={activeQuery} />
-      <ProductResults
-        category={activeCategory}
-        sort={activeSort}
-        q={activeQuery}
-      />
+      <ProductResults category={activeCategory} sort={activeSort} q={activeQuery} />
     </>
   );
 }
