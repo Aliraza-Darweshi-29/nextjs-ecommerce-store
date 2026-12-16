@@ -65,3 +65,38 @@ export async function createProduct(
   revalidatePath("/products");
   redirect("/admin/products");
 }
+
+export async function updateProduct(
+  productId: string,
+  _state: { error: string } | undefined,
+  formData: FormData,
+) {
+  await requireAdmin();
+
+  const parsed = productSchema.safeParse(Object.fromEntries(formData));
+  if (!parsed.success) return { error: "Please check the form fields." };
+
+  const product = await db.product.findUnique({
+    where: { id: productId },
+    select: { images: true },
+  });
+  if (!product) return { error: "Product not found." };
+
+  const { title, description, price, stock, categoryId, image } = parsed.data;
+
+  await db.product.update({
+    where: { id: productId },
+    data: {
+      title,
+      description,
+      priceCents: Math.round(price * 100),
+      stock,
+      images: [image, ...product.images.slice(1)],
+      categoryId,
+    },
+  });
+
+  revalidatePath("/admin/products");
+  revalidatePath("/products");
+  redirect("/admin/products");
+}
