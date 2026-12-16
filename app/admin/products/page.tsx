@@ -17,6 +17,7 @@ const styles = {
   headCell: "py-3 pr-6 text-sm font-medium opacity-70",
   row: "border-b border-current/10",
   cell: "py-4 pr-6",
+  edit: "underline underline-offset-4",
   link: "mt-4 inline-block underline underline-offset-4",
 };
 
@@ -38,6 +39,7 @@ async function ProductsTable() {
             <th className={styles.headCell}>Category</th>
             <th className={styles.headCell}>Price</th>
             <th className={styles.headCell}>Stock</th>
+            <th className={styles.headCell}>Actions</th>
           </tr>
         </thead>
         <tbody>
@@ -49,6 +51,14 @@ async function ProductsTable() {
                 ${(product.priceCents / 100).toFixed(2)}
               </td>
               <td className={styles.cell}>{product.stock}</td>
+              <td className={styles.cell}>
+                <Link
+                  href={`/admin/products/${product.id}/edit`}
+                  className={styles.edit}
+                >
+                  Edit
+                </Link>
+              </td>
             </tr>
           ))}
         </tbody>

@@ -2,10 +2,19 @@
 
 import { useActionState } from "react";
 
-import { createProduct } from "@/lib/admin-actions";
+import { createProduct, updateProduct } from "@/lib/admin-actions";
 
 type Props = {
   categories: { id: string; name: string }[];
+  product?: {
+    id: string;
+    title: string;
+    description: string;
+    priceCents: number;
+    stock: number;
+    categoryId: string;
+    images: string[];
+  };
 };
 
 const styles = {
@@ -18,14 +27,22 @@ const styles = {
   error: "text-sm text-red-600",
 };
 
-export function ProductForm({ categories }: Props) {
-  const [state, action, pending] = useActionState(createProduct, undefined);
+export function ProductForm({ categories, product }: Props) {
+  const [state, action, pending] = useActionState(
+    product ? updateProduct.bind(null, product.id) : createProduct,
+    undefined,
+  );
 
   return (
     <form action={action} className={styles.form}>
       <label className={styles.label}>
         Title
-        <input name="title" required className={styles.input} />
+        <input
+          name="title"
+          required
+          defaultValue={product?.title}
+          className={styles.input}
+        />
       </label>
       <label className={styles.label}>
         Description
@@ -33,6 +50,7 @@ export function ProductForm({ categories }: Props) {
           name="description"
           required
           rows={4}
+          defaultValue={product?.description}
           className={styles.input}
         />
       </label>
@@ -44,6 +62,7 @@ export function ProductForm({ categories }: Props) {
           step="0.01"
           min="0"
           required
+          defaultValue={product && product.priceCents / 100}
           className={styles.input}
         />
       </label>
@@ -55,12 +74,18 @@ export function ProductForm({ categories }: Props) {
           step="1"
           min="0"
           required
+          defaultValue={product?.stock}
           className={styles.input}
         />
       </label>
       <label className={styles.label}>
         Category
-        <select name="categoryId" required className={styles.input}>
+        <select
+          name="categoryId"
+          required
+          defaultValue={product?.categoryId}
+          className={styles.input}
+        >
           {categories.map((category) => (
             <option key={category.id} value={category.id}>
               {category.name}
@@ -74,13 +99,13 @@ export function ProductForm({ categories }: Props) {
           name="image"
           type="url"
           required
-          defaultValue="https://cdn.dummyjson.com/product-images/smartphones/oppo-f19-pro-plus/1.webp"
+          defaultValue={product?.images[0]}
           className={styles.input}
         />
       </label>
       {state && <p className={styles.error}>{state.error}</p>}
       <button disabled={pending} className={styles.button}>
-        {pending ? "Saving..." : "Add product"}
+        {pending ? "Saving..." : product ? "Save changes" : "Add product"}
       </button>
     </form>
   );
