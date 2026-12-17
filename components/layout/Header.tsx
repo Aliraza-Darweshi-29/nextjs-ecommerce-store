@@ -1,10 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import type { ReactNode } from "react";
-import { usePathname } from "next/navigation";
 
 import { Container } from "@/components/layout/Container";
 import { NavLink } from "@/components/layout/NavLink";
@@ -12,18 +11,11 @@ import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { SearchForm } from "@/components/layout/SearchForm";
 import { CartLink } from "@/components/layout/CartLink";
 import { FavoritesLink } from "@/components/layout/FavoritesLink";
+import { CATEGORY_LINKS, CategoryNav } from "@/components/layout/CategoryNav";
 
 type Props = {
   account: ReactNode;
 };
-
-const CATEGORY_LINKS = [
-  { label: "Smartphones", href: "/products?category=smartphones" },
-  { label: "Laptops", href: "/products?category=laptops" },
-  { label: "Tablets", href: "/products?category=tablets" },
-  { label: "Watches", href: "/products?category=watches" },
-  { label: "Accessories", href: "/products?category=accessories" },
-];
 
 const MENU_LINKS = [
   { label: "Shop", href: "/products" },
@@ -53,17 +45,11 @@ const styles = {
     "rounded-full px-4 py-3 text-sm hover:bg-raised focus-visible:outline-2 focus-visible:outline-accent",
   menuLinkActive: "bg-raised text-accent",
   search: "hidden lg:block",
-  categories: "hidden border-t border-line lg:block",
-  categoryList: "flex h-12 items-center justify-center gap-1",
-  categoryLink:
-    "rounded-full px-4 py-1.5 text-sm text-muted transition duration-150 ease-soft hover:text-accent focus-visible:outline-2 focus-visible:outline-accent",
-  categoryLinkActive: "text-accent",
 };
 
 export function Header({ account }: Props) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const pathname = usePathname();
 
   function toggle() {
     setOpen(!open);
@@ -85,8 +71,6 @@ export function Header({ account }: Props) {
   }, []);
 
   const background = scrolled ? styles.headerScrolled : styles.headerTop;
-  const HIDDEN_PATHS = ["/", "/products"];
-  const showCategories = !HIDDEN_PATHS.includes(pathname);
 
   return (
     <header
@@ -136,21 +120,9 @@ export function Header({ account }: Props) {
           </button>
         </div>
       </Container>
-      {showCategories && (
-        <nav className={styles.categories} aria-label="Categories">
-          <Container className={styles.categoryList}>
-            {CATEGORY_LINKS.map((item) => (
-              <NavLink
-                key={item.href}
-                href={item.href}
-                label={item.label}
-                className={styles.categoryLink}
-                activeClassName={styles.categoryLinkActive}
-              />
-            ))}
-          </Container>
-        </nav>
-      )}
+            <Suspense fallback={null}>
+        <CategoryNav />
+      </Suspense>
       {open && (
         <nav className={styles.menu} aria-label="Mobile">
           <Container className={styles.menuList}>
