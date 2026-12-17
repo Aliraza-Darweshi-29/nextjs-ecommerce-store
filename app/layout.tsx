@@ -22,10 +22,23 @@ const serif = Instrument_Serif({
   display: "swap",
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+
 export const metadata: Metadata = {
-  title: "ELXIV Store",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "ELXIV Store",
+    template: "%s | ELXIV Store",
+  },
   description:
     "A curated premium-devices storefront and full-stack Next.js demo by ELXIV Systems, with Stripe test checkout and an admin panel.",
+  openGraph: {
+    type: "website",
+    siteName: "ELXIV Store",
+    title: "ELXIV Store",
+    description:
+      "Curated premium devices. A full-stack Next.js demo by ELXIV Systems.",
+  },
 };
 
 const styles = {
@@ -47,13 +60,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           defaultTheme="light"
           enableSystem={false}
         >
-          <Header
-            account={
-              <Suspense fallback={<div className={styles.account} />}>
-                <AccountLink />
-              </Suspense>
-            }
-          />
+          <Suspense fallback={<div className="h-16" />}>
+            <Header
+              account={
+                <Suspense fallback={<div className={styles.account} />}>
+                  <AccountLink />
+                </Suspense>
+              }
+            />
+          </Suspense>
           {children}
           <Footer />
         </ThemeProvider>

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { CartView } from "@/components/cart/CartView";
 import { Container } from "@/components/layout/Container";
 
-export const metadata: Metadata = { title: "Cart" };
+export const metadata = { title: "Cart", robots: { index: false } };
 
 const styles = {
   section: "py-12 lg:py-16",

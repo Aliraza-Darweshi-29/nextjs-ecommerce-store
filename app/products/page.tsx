@@ -15,6 +15,12 @@ type Props = {
   }>;
 };
 
+export const metadata = {
+  title: "Products",
+  description:
+    "Browse our curated collection of premium devices. Filter by category, sort by price or rating, and find your next favorite.",
+};
+
 const styles = {
   section: "py-12 lg:py-16",
   title: "mb-8 text-3xl font-medium lg:mb-12 lg:text-4xl",
@@ -76,9 +82,17 @@ async function ProductList({ searchParams }: Props) {
 
   return (
     <>
-      <CategoryLinks category={activeCategory} sort={activeSort} q={activeQuery} />
+      <CategoryLinks
+        category={activeCategory}
+        sort={activeSort}
+        q={activeQuery}
+      />
       <SortLinks category={activeCategory} sort={activeSort} q={activeQuery} />
-      <ProductResults category={activeCategory} sort={activeSort} q={activeQuery} />
+      <ProductResults
+        category={activeCategory}
+        sort={activeSort}
+        q={activeQuery}
+      />
     </>
   );
 }

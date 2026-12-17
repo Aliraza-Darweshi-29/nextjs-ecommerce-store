@@ -4,11 +4,33 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Star } from "lucide-react";
+import type { Metadata } from "next";
 
 import { Container } from "@/components/layout/Container";
 import { AddToCartButton } from "@/components/product/AddToCartButton";
 import { db } from "@/lib/prisma";
 import { FavoriteButton } from "@/components/product/FavoriteButton";
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const product = await getProduct(slug);
+
+  if (!product) return {};
+
+  const [image] = product.images;
+  const description = product.description.slice(0, 155);
+
+  return {
+    title: product.title,
+    description,
+    alternates: { canonical: `/products/${product.slug}` },
+    openGraph: {
+      title: product.title,
+      description,
+      images: image ? [image] : [],
+    },
+  };
+}
 
 type Props = {
   params: Promise<{ slug: string }>;

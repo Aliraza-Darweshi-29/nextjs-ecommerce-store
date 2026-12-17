@@ -3,9 +3,7 @@ import type { Metadata } from "next";
 import { RegisterForm } from "@/components/auth/RegisterForm";
 import { Container } from "@/components/layout/Container";
 
-export const metadata: Metadata = {
-  title: "Register",
-};
+export const metadata = { title: "Register", robots: { index: false } };
 
 const styles = {
   section: "py-12 lg:py-16",

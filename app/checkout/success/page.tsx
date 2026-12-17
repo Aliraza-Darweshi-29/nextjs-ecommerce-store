@@ -12,6 +12,8 @@ type Props = {
   searchParams: Promise<{ session_id?: string }>;
 };
 
+export const metadata = { title: "Success", robots: { index: false } };
+
 const styles = {
   page: "mx-auto max-w-xl px-8 py-20 text-center",
   message: "text-muted",

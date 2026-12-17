@@ -4,9 +4,7 @@ import Link from "next/link";
 import { LoginForm } from "@/components/auth/LoginForm";
 import { Container } from "@/components/layout/Container";
 
-export const metadata: Metadata = {
-  title: "Sign in",
-};
+export const metadata = { title: "Login", robots: { index: false } };
 
 const styles = {
   section: "py-12 lg:py-16",
