@@ -14,6 +14,8 @@ A full-stack e-commerce store built with Next.js. Browse devices, save favorites
 - Authentication with roles (customer / admin)
 - Stripe Checkout with server-side price calculation
 - Orders saved by a signed Stripe webhook
+- Admin panel: add, edit and delete products, ship or cancel orders
+- Technical SEO with a sitemap submitted to Google Search Console
 - Light and dark theme, responsive layout
 
 ## Tech Stack
@@ -38,14 +40,39 @@ Stripe live mode is not available for Pakistan, so this is a portfolio demo.
 
 Use any future expiry date (e.g. `12/30`) and any 3-digit CVC.
 
-Prices are calculated on the server, and paid orders are saved by a
-Stripe webhook (`checkout.session.completed`).
+## Getting Started
 
-## Roadmap
+```bash
+git clone https://github.com/ELXIV-Systems/nextjs-ecommerce-store.git
+cd nextjs-ecommerce-store
+npm install
+```
 
-- [ ] Admin panel
-- [ ] More Shop filters
-- [ ] SEO, tests, and final launch
+Create a `.env` file in the project root:
+
+```env
+DATABASE_URL="your-neon-connection-string"
+AUTH_SECRET="your-random-secret"
+STRIPE_SECRET_KEY="sk_test_..."
+STRIPE_WEBHOOK_SECRET="whsec_..."
+```
+
+Set up the database and start the app:
+
+```bash
+npx prisma generate
+npx prisma migrate deploy
+npx prisma db seed
+npm run dev
+```
+
+To receive webhooks locally, run this in a second terminal and copy the printed secret into `STRIPE_WEBHOOK_SECRET`:
+
+```bash
+stripe listen --forward-to localhost:3000/api/stripe/webhook
+```
+
+To create an admin, register an account, then set its `role` to `ADMIN` in Prisma Studio (`npx prisma studio`).
 
 ## Author
 
