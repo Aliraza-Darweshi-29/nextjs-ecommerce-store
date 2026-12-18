@@ -7,6 +7,7 @@ import { ThemeProvider } from "@/components/layout/ThemeProvider";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { AccountLink } from "@/components/layout/AccountLink";
+import SmoothScroll from "@/components/ui/SmoothScroll";
 
 const sans = Inter({
   subsets: ["latin"],
@@ -56,22 +57,24 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className={styles.body}>
         <ThemeProvider
-          attribute="class"
-          defaultTheme="light"
-          enableSystem={false}
-        >
-          <Suspense fallback={<div className="h-16" />}>
-            <Header
-              account={
-                <Suspense fallback={<div className={styles.account} />}>
-                  <AccountLink />
-                </Suspense>
-              }
-            />
+  attribute="class"
+  defaultTheme="light"
+  enableSystem={false}
+>
+  <SmoothScroll>
+    <Suspense fallback={<div className="h-16" />}>
+      <Header
+        account={
+          <Suspense fallback={<div className={styles.account} />}>
+            <AccountLink />
           </Suspense>
-          {children}
-          <Footer />
-        </ThemeProvider>
+        }
+      />
+    </Suspense>
+    {children}
+    <Footer />
+  </SmoothScroll>
+</ThemeProvider>
       </body>
     </html>
   );
